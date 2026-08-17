@@ -1,0 +1,29 @@
+# 15. Glosario
+
+- **Agente IA:** configuración ejecutable de modelo, instrucciones, conocimiento, herramientas, canales y reglas.
+- **Agente coordinador:** agente que decide si responde o invoca un subagente autorizado.
+- **Asignación:** vínculo operativo entre conversación y empleado o departamento.
+- **Autor snapshot:** nombre y rol copiados al mensaje en el momento del envío.
+- **Canal:** medio externo o interno por el cual ocurre una conversación.
+- **Claim:** operación atómica con la que un empleado toma propiedad de una conversación.
+- **Conexión de canal:** credencial e identidad concreta, por ejemplo un número de WhatsApp o página de Instagram.
+- **Conversación:** hilo canónico ligado a contacto, identidad externa, canal y contexto de negocio.
+- **Departamento:** agrupación operativa de empleados y reglas de enrutamiento.
+- **Entitlement:** permiso comercial derivado de plan, módulo, cuota o excepción.
+- **Handoff:** transición de atención IA a humana, o transferencia entre equipos.
+- **Identidad externa:** identificador del contacto en una conexión específica del canal.
+- **Job:** trabajo asíncrono persistido, reintentable e idempotente.
+- **Módulo:** capacidad funcional habilitable por tenant o plan.
+- **Nota interna:** mensaje visible para el equipo, nunca enviado al cliente.
+- **Outbox:** patrón que persiste eventos a publicar junto con la transacción de negocio.
+- **Propietario:** único empleado autorizado a responder una conversación en modo humano.
+- **RAG:** recuperación de fragmentos relevantes antes de generar una respuesta.
+- **RLS:** políticas de PostgreSQL que filtran operaciones por tenant, rol y alcance.
+- **SLA:** objetivo de tiempo para primera respuesta o resolución.
+- **Subagente:** agente especializado invocable por un coordinador bajo reglas explícitas.
+- **Superadministrador:** operador de plataforma con funciones controladas entre tenants.
+- **Supervisor:** usuario de una empresa que puede observar y reasignar conversaciones según permisos.
+- **Tenant:** empresa o cliente aislado dentro de la plataforma.
+- **Tool call:** invocación autorizada de una función, integración o subagente por un agente IA.
+- **Versión de conocimiento:** revisión procesada e indexada de una fuente documental.
+- **Widget:** cliente web embebible que usa los mismos servicios omnicanal y de agentes.
