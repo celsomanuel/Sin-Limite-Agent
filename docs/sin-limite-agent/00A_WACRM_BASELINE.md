@@ -31,7 +31,7 @@ La Fase 0 debe volver a verificar estos datos contra el commit exacto del fork l
 - Dashboard y actividad transversal.
 - Cuentas de equipo, roles, invitaciones y transferencia de propiedad.
 - API REST con claves revocables.
-- Servidor MCP.
+- Servidor MCP (`mcp-server/`, paquete Node independiente, wrapper de solo-API sobre `/api/v1`).
 - Cifrado de tokens, RLS, verificación HMAC, CSP y rate limiting declarados.
 
 “Preservar” no significa aceptar sin pruebas: cada capacidad debe pasar el gate de seguridad y comportamiento antes de considerarse productiva.

@@ -44,7 +44,7 @@ No guardar un `tenant_id`/`account_id` editable por el cliente dentro de metadat
 
 ## 4. Toma atómica de conversación
 
-La propiedad humana (`assigned_membership_id`) es una columna nueva y separada de la ya existente `assigned_agent_id` (agente IA/handoff); no se reutiliza esta última para representar al empleado propietario (ADR-013, puntos 13–15).
+La propiedad humana canónica futura es `assigned_membership_id`. Su predecesor físico es `assigned_agent_id`, que **hoy ya representa al empleado propietario** (una referencia humana a `auth.users`, no un agente IA — confirmado en `docs/sin-limite-agent/implementation/PHASE_0_AUDIT.md` §9, corregido en ADR-014 de `14_DECISIONS.md`). `assigned_membership_id` se alcanza mediante backfill desde `assigned_agent_id` y una ventana de compatibilidad con retiro gradual de la columna legacy, no mediante una columna desconectada del campo existente.
 
 Implementar RPC o función transaccional `claim_conversation`:
 

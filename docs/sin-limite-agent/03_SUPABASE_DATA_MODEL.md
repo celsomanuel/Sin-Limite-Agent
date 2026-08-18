@@ -82,7 +82,7 @@ Restricciones:
 - Un único `assigned_membership_id` activo.
 - En modo humano, solo el propietario o una operación explícita de supervisor puede enviar.
 - La identidad de conversación incluye tenant, cuenta de canal e hilo externo.
-- `assigned_membership_id` (propietario humano) es una columna **nueva y separada** de la existente `assigned_agent_id`. `assigned_agent_id` continúa significando exclusivamente "agente IA asignado / handoff", tal como ya se usa en el código actual; no se reutiliza ni se le cambia el significado (ver ADR-013).
+- `assigned_membership_id` (propietario humano) es el destino canónico futuro de la propiedad humana; su predecesor físico es la columna ya existente `assigned_agent_id`, que **hoy referencia a un usuario humano de `auth.users`** (no a un agente IA — confirmado físicamente en `docs/sin-limite-agent/implementation/PHASE_0_AUDIT.md` §9 y corregido en ADR-014, `14_DECISIONS.md`). No se trata de dos propietarios humanos simultáneos: `assigned_membership_id` se puebla por backfill desde `assigned_agent_id` (buscando la membresía cuyo `account_id`/`user_id` coincidan), `assigned_agent_id` se conserva temporalmente como campo legacy con lectura de fallback durante la ventana de compatibilidad, y se retira en una migración posterior cuando ya no tenga consumidores (ver ADR-014, sección "Plan de migración").
 
 ### `messages`
 
