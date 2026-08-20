@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+vi.mock('server-only', () => ({}));
+
 import { BroadcastError } from './broadcast-core';
 import {
   claimBroadcastDelivery,

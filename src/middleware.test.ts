@@ -111,3 +111,77 @@ describe("middleware — refreshed auth cookies survive redirects", () => {
     expect(res.cookies.get(ROTATED.name)?.value).toBe(ROTATED.value);
   });
 });
+
+const UUID_V4 =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+describe("middleware — x-request-id", () => {
+  it("generates a valid UUID v4 when the request has no x-request-id", async () => {
+    mockUser = null;
+
+    const res = await middleware(new NextRequest("https://app.test/"));
+
+    expect(res.headers.get("x-request-id")).toMatch(UUID_V4);
+  });
+
+  it("echoes back a valid incoming UUID v4 unchanged", async () => {
+    mockUser = null;
+    const incoming = "123e4567-e89b-42d3-a456-426614174000";
+
+    const res = await middleware(
+      new NextRequest("https://app.test/", {
+        headers: { "x-request-id": incoming },
+      }),
+    );
+
+    expect(res.headers.get("x-request-id")).toBe(incoming);
+  });
+
+  // The Fetch `Headers` implementation NextRequest is built on rejects
+  // CR/LF in header values outright (TypeError), so a literal
+  // newline-in-header can't be constructed here — an arbitrary
+  // non-UUID string and an over-length value exercise the same
+  // "doesn't match the strict pattern" rejection path in practice.
+  it.each([
+    ["empty string", ""],
+    ["arbitrary non-UUID string", "not-a-uuid"],
+    ["over-length value", "123e4567-e89b-42d3-a456-426614174000-extra-junk"],
+  ])("replaces an invalid x-request-id (%s) with a newly generated UUID", async (_label, invalid) => {
+    mockUser = null;
+
+    const res = await middleware(
+      new NextRequest("https://app.test/", {
+        headers: { "x-request-id": invalid },
+      }),
+    );
+
+    const outgoing = res.headers.get("x-request-id");
+    expect(outgoing).toMatch(UUID_V4);
+    expect(outgoing).not.toBe(invalid);
+  });
+
+  it("preserves refreshed auth cookies alongside x-request-id, with and without an incoming value", async () => {
+    mockUser = { id: "user-1" };
+    refreshedCookies = [ROTATED];
+
+    const withoutIncoming = await middleware(
+      new NextRequest("https://app.test/dashboard"),
+    );
+    expect(withoutIncoming.cookies.get(ROTATED.name)?.value).toBe(
+      ROTATED.value,
+    );
+    expect(withoutIncoming.headers.get("x-request-id")).toMatch(UUID_V4);
+
+    const withIncoming = await middleware(
+      new NextRequest("https://app.test/dashboard", {
+        headers: { "x-request-id": "123e4567-e89b-42d3-a456-426614174000" },
+      }),
+    );
+    expect(withIncoming.cookies.get(ROTATED.name)?.value).toBe(
+      ROTATED.value,
+    );
+    expect(withIncoming.headers.get("x-request-id")).toBe(
+      "123e4567-e89b-42d3-a456-426614174000",
+    );
+  });
+});

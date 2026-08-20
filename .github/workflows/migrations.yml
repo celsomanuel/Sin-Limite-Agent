@@ -25,11 +25,13 @@ on:
     paths:
       - 'supabase/**'
       - '.github/workflows/migrations.yml'
+      - 'src/types/database.generated.ts'
   push:
-    branches: [main]
+    branches: [main, product/sin-limite-agent, "phase/**"]
     paths:
       - 'supabase/**'
       - '.github/workflows/migrations.yml'
+      - 'src/types/database.generated.ts'
 
 concurrency:
   group: migrations-${{ github.ref }}
@@ -69,3 +71,15 @@ jobs:
       # just the absence of an error.
       - name: Verify the resulting schema
         run: supabase db query --local --file supabase/ci/verify-schema.sql
+
+      # The versioned types file (src/types/database.generated.ts) is a
+      # committed snapshot of what the schema generates. If a migration
+      # changes the schema without someone regenerating and committing
+      # that snapshot, application code silently drifts out of sync with
+      # the database it actually talks to. Generate fresh types from the
+      # database this job just built and diff against the committed file
+      # — never overwrite it, just fail if they disagree.
+      - name: Check generated types are up to date
+        run: |
+          supabase gen types --local > /tmp/database.generated.ts
+          diff src/types/database.generated.ts /tmp/database.generated.ts

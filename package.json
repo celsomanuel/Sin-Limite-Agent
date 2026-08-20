@@ -37,7 +37,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "supabase:start": "npx supabase@2.113.0 start",
+    "supabase:reset": "npx supabase@2.113.0 db reset --local --no-seed",
+    "supabase:verify": "npx supabase@2.113.0 db query --local --file supabase/ci/verify-schema.sql",
+    "supabase:types": "npx supabase@2.113.0 gen types --local > src/types/database.generated.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

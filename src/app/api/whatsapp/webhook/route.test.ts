@@ -1,4 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, beforeAll, afterAll } from 'vitest'
+
+vi.mock('server-only', () => ({}))
+
+// src/lib/supabase/admin.ts validates these before calling the (mocked)
+// createClient below. The real Supabase client is never reached — only
+// the mock is — but the validation itself runs for real, so the test
+// process needs dummy values present.
+beforeAll(() => {
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://test.supabase.invalid')
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service-role-key')
+})
+
+afterAll(() => {
+  vi.unstubAllEnvs()
+})
 
 // Shared, hoisted state the module mocks close over. Reset per test.
 const h = vi.hoisted(() => ({
